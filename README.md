@@ -1,398 +1,71 @@
-<div align="center">
+<h1 align="center">Vedant Balachandra</h1>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:020617,45:071A2F,75:0B2D4D,100:111827&section=header&text=VEDANT%20BALACHANDRA&fontSize=44&fontColor=E5F6FF&animation=fadeIn&fontAlignY=38&desc=I%20BUILD%20WHAT%20KEEPS%20SOFTWARE%20RUNNING.&descAlignY=61&descSize=16&descColor=7DD3FC" width="100%"/>
+<p align="center">
+  <b>Cyber security analyst, Sydney.</b><br>
+  I secure cloud and identity, test defences like an attacker, and write the code to automate it.
+</p>
 
-<br>
+<p align="center">
+  <a href="https://vedantbalachandra.com"><b>Portfolio</b></a> ·
+  <a href="https://www.linkedin.com/in/vedant-balachandra-434597174">LinkedIn</a> ·
+  <a href="mailto:vedantiyer098@gmail.com">Email</a>
+</p>
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=16&pause=1800&color=94A3B8&center=true&vCenter=true&width=800&height=40&lines=Cloud+%7C+DevOps+%7C+Security+%7C+Software+Engineering;AWS+%E2%80%A2+Kubernetes+%E2%80%A2+Terraform+%E2%80%A2+CI%2FCD;Automate+the+repetitive.+Secure+the+important.+Observe+the+unknown." />
-
-<br><br>
-
-<a href="https://github.com/vedant45">
-<img src="https://img.shields.io/badge/GITHUB-0B1220?style=flat-square&logo=github&logoColor=E2E8F0"/>
-</a>
-&nbsp;
-<a href="https://linkedin.com/in/vedant-balachandra">
-<img src="https://img.shields.io/badge/LINKEDIN-0B1220?style=flat-square&logo=linkedin&logoColor=60A5FA"/>
-</a>
-&nbsp;
-<a href="mailto:vedantiyer098@gmail.com">
-<img src="https://img.shields.io/badge/EMAIL-0B1220?style=flat-square&logo=gmail&logoColor=94A3B8"/>
-</a>
-&nbsp;
-<img src="https://img.shields.io/badge/OPEN%20TO%20WORK-0B1220?style=flat-square&logoColor=4ADE80&color=0B1220"/>
-
-<br><br>
-
-`☁️ Sydney, Australia`   `⚙️ Infrastructure`   `🔐 Security`   `☸️ Kubernetes`
-
-</div>
+<p align="center">
+  <sub>Master of IT, Macquarie University · finishing December 2026 · open to cyber security roles in Sydney</sub>
+</p>
 
 ---
 
-<div align="center">
+## What I work on
 
-## `01 / WHO AM I`
-
-</div>
-
-I'm **Vedant**, a software engineer focused on the space where **software, infrastructure and security meet**.
-
-I enjoy taking systems that are manual, fragile or difficult to operate and turning them into something **automated, observable and reliable**.
-
-```text
-                         ┌───────────────────┐
-                         │       CODE        │
-                         └─────────┬─────────┘
-                                   │
-                                   ▼
-                         ┌───────────────────┐
-                         │     PIPELINES     │
-                         └─────────┬─────────┘
-                                   │
-                                   ▼
-                    ┌─────────────────────────────┐
-                    │       INFRASTRUCTURE        │
-                    │                             │
-                    │   ☁ Cloud    ☸ Kubernetes  │
-                    │   ⚙ IaC      🔐 Security   │
-                    └──────────────┬──────────────┘
-                                   │
-                                   ▼
-                         ┌───────────────────┐
-                         │    PRODUCTION     │
-                         └───────────────────┘
-```
-
-### What I care about
-
-**☁ Cloud** — designing and operating cloud infrastructure
-
-**⚙ DevOps** — CI/CD, automation, containers and infrastructure as code
-
-**☸ Kubernetes** — orchestration, deployments and platform engineering
-
-**🔐 Security** — IAM, access governance and secure infrastructure
-
-**🔭 Reliability** — observability, debugging and systems that stay running
+| | |
+|---|---|
+| 🔐 **Identity and access** | IAM, RBAC, separation of duties, SailPoint IdentityIQ and Identity Security Cloud |
+| ☁️ **Cloud security** | AWS IAM, EKS, least privilege, permission boundaries |
+| 🛡️ **Detection and GRC** | MITRE ATT&CK, Sigma rules, NIST CSF 2.0, ISO 27001, SOC 2, CIS v8 |
+| ⚙️ **Automation** | Python, Java, Terraform, Docker, Kubernetes, CI/CD |
 
 ---
 
-<div align="center">
+## Projects, written as incident reports
 
-## `02 / THE TOOLBOX`
+Each one says what the problem was, what I did and what came out of it.
 
-<br>
+### 💸 [UPI Offline Mesh](https://github.com/vedant45/upi-offline-mesh)
+**Problem:** UPI payments need internet at both ends. Offline, nothing happens.
+**Approach:** The payer's phone creates an encrypted payment, untrusted nearby phones relay it, and a Spring Boot backend settles it.
+- Hybrid encryption (RSA-2048 OAEP + AES-256-GCM): relays cannot read or alter a payment, and tampering is rejected before the ledger.
+- Exactly-once settlement through an atomic claim on the SHA-256 of the ciphertext, with a unique index and optimistic locking as backstops.
+- Replay protection with a signed 24-hour timestamp plus a per-payment nonce.
 
-### CLOUD
+**Result:** A multithreaded test has 3 bridges upload the same packet at once. It asserts 1 settlement, 2 dropped duplicates and a single debit.
 
-<img src="https://skillicons.dev/icons?i=aws,azure,gcp&theme=dark"/>
+### 🔐 [GRC program, risk to controls](https://github.com/vedant45/GRC-)
+A simulated 50-person clinic: 20 scored risks, 12 controls assessed, a NIST CSF 2.0 gap analysis and 6 tiered vendor reviews. One control set maps to ISO 27001, SOC 2, CIS v8 and NIST CSF.
 
-<br><br>
+### ☁️ [End-to-end DevOps on AWS EKS](https://github.com/vedant45/Complete-Devops)
+Terraform-managed VPC and EKS, Dockerised apps, NGINX Ingress, Route 53 DNS, IAM access control, GitHub Actions CI and Argo CD delivery.
 
-### INFRASTRUCTURE
-
-<img src="https://skillicons.dev/icons?i=kubernetes,docker,terraform,linux&theme=dark"/>
-
-<br><br>
-
-### CI / CD
-
-<img src="https://skillicons.dev/icons?i=githubactions,jenkins&theme=dark"/>
-
-<br><br>
-
-### CODE
-
-<img src="https://skillicons.dev/icons?i=python,java,go,typescript,javascript,nodejs&theme=dark"/>
-
-<br><br>
-
-### DATA & TOOLS
-
-<img src="https://skillicons.dev/icons?i=postgres,mysql,git,github,bash,vscode&theme=dark"/>
-
-</div>
+### 🧭 Live apps
+- [**Sentari**](https://sentari.vercel.app/): data governance by API, built for the WeMakeDevs BackToMetadata Hackathon 2026.
+- [**Nivasya**](https://nivasya.vercel.app/): a rental platform for international students. 5th place at the Macquarie Sym AI Hackathon.
 
 ---
 
-<div align="center">
+## Work
 
-## `03 / SELECTED WORK`
+| When | Where | What I did |
+|---|---|---|
+| Jul to Nov 2026 | **NSW Health**, Royal North Shore Hospital | Parallelised genomic analysis pipelines and traced a duplication bug that had inflated variant counts |
+| 2025 | **Vividhata** | Real-time data ingestion platform: about 40% less manual work across 50+ users |
+| Apr 2023 to Jul 2024 | **Securdi** | IdentityIQ deployment cut from **112 steps to one command**. Java role-migration plugin cut migration effort by **90%** |
+| Mar to Oct 2022 | **Locobuzz** | AWS SQS utility cut message latency by about 30%. Backup services up 25% in reliability |
 
-</div>
-
-### ☁️ Complete DevOps
-
-#### `AWS • EKS • Terraform • Kubernetes • GitHub Actions • Argo CD`
-
-A production-style DevOps environment designed around the complete journey from **source code to production**.
-
-```text
-  DEVELOPER
-      │
-      ▼
-   GITHUB
-      │
-      ▼
- GITHUB ACTIONS
-      │
-      ├──── Build
-      ├──── Test
-      └──── Containerise
-              │
-              ▼
-            DOCKER
-              │
-              ▼
-        ┌─────────────┐
-        │    AWS EKS  │
-        │             │
-        │ Kubernetes  │
-        │     │       │
-        │     ▼       │
-        │  Ingress    │
-        │     │       │
-        │     ▼       │
-        │   Services  │
-        └──────┬──────┘
-               │
-               ▼
-          ARGO CD
-               │
-               ▼
-          PRODUCTION
-```
-
-**Highlights**
-
-* Terraform-managed infrastructure
-* AWS VPC and EKS
-* Dockerised applications
-* Kubernetes deployments and services
-* NGINX Ingress
-* Route 53 DNS
-* IAM configuration
-* GitHub Actions CI
-* Argo CD GitOps delivery
-
-<div align="center">
-
-**[ VIEW REPOSITORY → ](https://github.com/vedant45/Complete-Devops)**
-
-</div>
+🏆 UNSW Peter Farrell Cup 2025, semi-finalist
 
 ---
 
-### 🔐 Sentari
-
-#### `OpenMetadata • Governance • IAM • REST APIs`
-
-A governance platform built for the **WeMakeDevs BackToMetadata Hackathon 2026**.
-
-Sentari brings policies, roles, users, teams, glossaries and ownership workflows together through OpenMetadata integrations.
-
-```text
-                    OPENMETADATA
-                         │
-                         ▼
-                  ┌─────────────┐
-                  │   SENTARI   │
-                  └──────┬──────┘
-                         │
-          ┌──────────────┼──────────────┐
-          ▼              ▼              ▼
-       POLICIES         ROLES          USERS
-          │              │              │
-          └──────────────┼──────────────┘
-                         ▼
-                  GOVERNANCE ENGINE
-                         │
-              ┌──────────┼──────────┐
-              ▼          ▼          ▼
-            AUDIT    DELEGATE    CERTIFY
-```
-
-<div align="center">
-
-**[ VIEW REPOSITORY → ](https://github.com/vedant45/Sentari)**
-
-</div>
-
----
-
-<div align="center">
-
-## `04 / ENGINEERING PHILOSOPHY`
-
-</div>
-
-<table align="center">
-<tr>
-<td align="center" width="25%">
-
-### ⚙️
-
-**AUTOMATE**
-
-Do it twice.
-Automate it.
-
-</td>
-
-<td align="center" width="25%">
-
-### 🔐
-
-**SECURE**
-
-Access should be
-intentional.
-
-</td>
-
-<td align="center" width="25%">
-
-### 🔭
-
-**OBSERVE**
-
-If you can't see it,
-you can't operate it.
-
-</td>
-
-<td align="center" width="25%">
-
-### ☁️
-
-**SIMPLIFY**
-
-Good infrastructure
-should feel boring.
-
-</td>
-</tr>
-</table>
-
----
-
-<div align="center">
-
-## `05 / EXPERIENCE`
-
-</div>
-
-### 🧬 Data Science Intern
-
-**Royal North Shore Hospital · NSW Health · 2026**
-
-Built parallelised genomic analysis pipelines and investigated a duplication issue that had inflated variant counts.
-
----
-
-### ⚙️ Software Engineer Intern
-
-**Vividhata · 2025**
-
-Built a real-time data ingestion platform that reduced manual operational work by approximately **40%** across **50+ users**.
-
----
-
-### 🔐 Software Engineer
-
-**Securdi · 2023 — 2024**
-
-Built a Java role migration engine for **SailPoint IdentityIQ** and worked on migrating enterprise connectors toward cloud-native services.
-
----
-
-### ☁️ Junior Software Developer
-
-**Locobuzz · 2022**
-
-Built backup microservices and an AWS SQS utility that reduced message latency by approximately **30%**.
-
----
-
-<div align="center">
-
-## `06 / CURRENTLY`
-
-<br>
-
-```text
-┌─────────────────────────────────────────────────────────┐
-│                                                         │
-│   ☸  Kubernetes          ████████████████████          │
-│   ☁  AWS                 ███████████████████           │
-│   🏗  Terraform           ██████████████████            │
-│   🔭  Observability       ████████████████              │
-│   🔐  Cloud Security      ███████████████               │
-│                                                         │
-└─────────────────────────────────────────────────────────┘
-```
-
-**Currently going deeper into**
-
-`Kubernetes` · `AWS` · `Terraform` · `Observability` · `Cloud Security` · `System Design`
-
-<br>
-
-🎓 **Master of Information Technology — Macquarie University**
-
-🏆 **Peter Farrell Cup 2025 — Semi-Finalist**
-
-</div>
-
----
-
-<div align="center">
-
-## `07 / GITHUB ACTIVITY`
-
-<br>
-
-<img src="https://github-readme-stats.vercel.app/api?username=vedant45&show_icons=true&hide_border=true&bg_color=050B14&title_color=7DD3FC&icon_color=38BDF8&text_color=CBD5E1&ring_color=38BDF8" height="170"/>
-
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=vedant45&hide_border=true&background=050B14&ring=38BDF8&fire=7DD3FC&currStreakLabel=7DD3FC&sideLabels=C7D2FE&dates=64748B&currStreakNum=FFFFFF&sideNums=FFFFFF" height="170"/>
-
-<br><br>
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=vedant45&bg_color=050B14&color=7DD3FC&line=2563EB&point=FFFFFF&area=true&hide_border=true" width="95%"/>
-
-</div>
-
----
-
-<div align="center">
-
-## `08 / LET'S CONNECT`
-
-<br>
-
-<a href="https://linkedin.com/in/vedant-balachandra">
-<img src="https://img.shields.io/badge/LINKEDIN-0B1220?style=for-the-badge&logo=linkedin&logoColor=60A5FA"/>
-</a>
-
- 
-
-<a href="mailto:vedantiyer098@gmail.com">
-<img src="https://img.shields.io/badge/EMAIL-0B1220?style=for-the-badge&logo=gmail&logoColor=94A3B8"/>
-</a>
-
- 
-
-<a href="https://github.com/vedant45">
-<img src="https://img.shields.io/badge/GITHUB-0B1220?style=for-the-badge&logo=github&logoColor=E2E8F0"/>
-</a>
-
-<br><br>
-
-<sub>🌙 Somewhere between infrastructure and imagination.</sub>
-
-<br><br>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&height=130&color=0:111827,35:0B2D4D,70:071A2F,100:020617&section=footer" width="100%"/>
-
-</div>
+<p align="center">
+  <sub>Automate the repetitive. Secure the important. Observe the unknown.</sub>
+</p>
